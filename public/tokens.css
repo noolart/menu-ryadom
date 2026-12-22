@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: .75rem; --text-sm: .875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display: 3rem; --text-section: 1.45rem; --text-title: 1.1rem; --text-lead: 1rem;
+  --color-paper: #f3eddf; --color-paper-2: #fffaf0; --color-paper-3: #e9dfcd; --color-ink: #292921; --color-ink-2: #554f43; --color-muted: #71695c;
+  --color-rule: #b7ad9b; --color-control: #837766; --color-accent: #9c3d30; --color-accent-hover: #74291f; --color-accent-ink: #fffaf0;
+  --color-green: #435d47; --color-green-light: #dce5d2; --color-mustard: #e8ca76; --color-rose: #dfa994; --color-blue: #304c58;
+  --color-focus: #922f26; --color-link: #8c3026; --color-error: #912d24; --color-success: #315339; --color-warning: #744f17; --color-warning-bg: #f8e9ba;
+  --color-disabled: #e4dccf; --color-disabled-ink: #6a6154; --color-image-well: #e9dfcd; --color-shadow: transparent;
+  --font-display: Georgia, "Times New Roman", serif; --font-body: "Segoe UI", Arial, sans-serif; --font-outlier: "Unbounded", Arial, sans-serif;
+  --display-weight: 400; --tracking-display: -.035em; --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 2px; --shadow-card: none;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 480ms; --ease-out: cubic-bezier(.2,.7,.2,1); --content-width: 1360px;
+  --container: 1360px; --gutter: 32px; --gap-columns: 24px; --section-gap-s: 64px; --section-gap: 96px; --section-gap-l: 120px;
+}

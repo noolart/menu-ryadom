@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+*.log
+outputs/
+work/
+.backup*/
+*.zip
+*.xlsx

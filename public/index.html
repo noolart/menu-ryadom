@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Меню рядом: план питания и покупок.">
+<title>Меню рядом · план питания и корзина</title><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="styles.css?v=pantry9"><script defer src="/manual-menu.js?v=1"></script><script defer src="/app.js?v=pantry9"></script><script defer src="/surreal.js?v=2"></script>
+<link rel="stylesheet" href="/manual-menu.css?v=1"></head><body class="samizdat">
+<header class="top"><div class="top-inner"><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 13h16c-.8 4.1-3.5 6-8 6s-7.2-1.9-8-6ZM9 10c-1.3-1.7 1.8-2.7.5-4.5M14 10c-1.3-1.7 1.8-2.7.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Меню рядом</span></a><nav class="site-nav" aria-label="Разделы"><a href="/" aria-current="page">Планировщик</a><a href="/recipes">Все рецепты</a><a href="/products">Продукты</a><a href="#sources">Цены</a></nav></div></header>
+<main class="wrap"><aside class="margin-rail margin-west" aria-hidden="true"><span class="rail-pattern"></span><span class="rail-word">Домашняя кухня</span><span class="rail-rule"></span><span class="rail-pattern"></span></aside><aside class="margin-rail margin-east" aria-hidden="true"><span class="rail-pattern"></span><span class="rail-word">Москва / в рублях</span><span class="rail-rule"></span><span class="rail-pattern"></span></aside>
+<section id="surreal-scene" class="editorial-hero" aria-labelledby="portalTitle">
+  <div class="hero-copy"><p class="issue-line">Домашняя кухня / Москва</p><h1 id="portalTitle">Меню<br>рядом</h1><p class="hero-lead">Что приготовить, что купить и как уложиться в бюджет.</p><div class="hero-actions"><button type="button" class="button primary hero-button" id="dream-build"><span>Собрать меню</span></button><a id="dream-recipe" href="/recipes">Книга рецептов</a></div><button type="button" class="text-button" data-whisper="Укажи бюджет, количество человек и дней. Меню и корзина появятся ниже.">Как это работает</button><p class="dream-whisper" id="dream-whisper" role="status" hidden></p></div>
+  <figure class="hero-image"><img src="/dish/appleoats.svg" alt="Иллюстрация домашнего блюда"><figcaption>Иллюстрация меню</figcaption></figure>
+  <div class="hero-side"><div class="dream-gauge"><div class="gauge-label"><span>Покупки</span><strong id="dream-sum">пока нет</strong></div><div class="gauge-track" role="meter" aria-label="Расход бюджета" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="dream-fill"></span></div><div class="gauge-caption"><span>Бюджет</span><span id="dream-cap">не задан</span></div><small id="dream-receipt-value" aria-live="polite">Заполни настройки, чтобы увидеть расчёт.</small></div><nav class="dream-shelf" aria-label="Приёмы пищи"><button type="button" class="dream-spine" data-meal-jump="breakfast">Завтрак</button><button type="button" class="dream-spine" data-meal-jump="lunch">Обед</button><button type="button" class="dream-spine" data-meal-jump="dinner">Ужин</button></nav><div class="hero-shortcuts"><button type="button" data-dream="replace">Заменить блюдо</button><a id="dream-cart" href="#results">Корзина</a></div></div>
+</section>
+<nav class="dream-mobile" aria-label="Быстрые ссылки"><a href="#settings">Настройки</a><a href="/recipes">Рецепты</a><a href="#results">Меню и корзина</a></nav>
+<div id="startup" class="notice" role="status">Загружаю приложение. Если настройки не появились, снова открой Start.cmd и перейди по адресу из его окна.</div>
+<div class="layout" id="workspace" inert>
+<aside class="sheet settings">
+<form id="settings">
+<section class="section form-essential"><div class="section-head"><div><h2>Бюджет и порции</h2></div></div>
+<div class="fields two"><label class="field">Бюджет, ₽<input id="budget" type="number" inputmode="numeric" placeholder="Например, 2500" min="1" max="1000000" step="1" required></label><label class="field">Период бюджета<select id="budgetUnit"><option value="total">За весь план</option><option value="day">За день на всех</option><option value="person">За день на человека</option></select></label>
+<label class="field">Человек<input id="servings" type="number" inputmode="numeric" placeholder="Например, 2" min="1" max="8" required></label><label class="field">Дней<input id="days" type="number" inputmode="numeric" placeholder="Например, 1" min="1" max="7" required></label></div>
+<div class="pills" role="group" aria-label="Приёмы пищи">
+<label><input type="checkbox" name="meal" value="breakfast" checked><span>Завтрак</span></label>
+<label><input type="checkbox" name="meal" value="lunch" checked><span>Обед</span></label>
+<label><input type="checkbox" name="meal" value="dinner" checked><span>Ужин</span></label></div>
+<label class="field">Приоритет<select id="objective"><option value="packs" selected>Меньше остатков</option><option value="varied">Разнообразие</option><option value="cheap">Дешевле</option></select></label><p class="hint">Учитывает, сколько из купленных упаковок уйдёт во все блюда плана.</p><div class="bottom"><button class="button primary wide" id="plan" type="submit">Собрать меню</button><button class="button secondary manual-entry" type="button" id="choose-meal">Выбрать блюдо самому</button><button class="button secondary manual-entry" type="button" id="choose-breakfasts">Выбрать завтраки на все дни</button><p class="hint" id="manual-pins" aria-live="polite"></p><span id="formNote" role="status"></span></div><details class="fold"><summary>Гибкость бюджета</summary><div class="fields two">
+<label class="field">Запас к лимиту, %<input id="flex" type="number" min="0" max="30" value="0" required></label>
+</div>
+<label class="check"><input id="allowOver" type="checkbox">Показать вариант дороже, если в лимит не уложились</label></details>
+</section>
+<details class="settings-fold"><summary>Магазин и адрес</summary><section class="section"><div class="section-head"><div><h2>Где покупаем</h2><p>Одна сеть или два независимых плана</p></div></div>
+<div class="pills store-pills" role="group" aria-label="Выбор сети">
+<label><input name="chain" value="pyat" type="radio" checked><span>Пятёрочка</span></label>
+<label><input name="chain" value="vkus" type="radio"><span>ВкусВилл</span></label>
+<label><input name="chain" value="compare" type="radio"><span>Сравнить</span></label>
+</div>
+<label class="field">Как ищем<select id="locationMode"><option value="near">В районе адреса</option><option value="exact">Знаю адрес магазина</option></select></label>
+<label class="field" for="address">Улица, дом или ориентир</label>
+<div class="address-row"><input id="address" maxlength="140" placeholder="Например, Арбат, 1" autocomplete="off"><button type="button" id="locate" class="button secondary">Найти точки</button></div>
+<div class="line" id="radiusLine"><label for="radius">Радиус по прямой</label><select id="radius"><option value="600">600 м</option><option value="1000">1 км</option><option value="1500" selected>1,5 км</option><option value="2500">2,5 км</option><option value="4000">4 км</option></select></div>
+<p class="hint" id="privacy">По кнопке поиска адрес отправляется в сервис поиска OpenStreetMap (при необходимости в Photon); координаты точки используются для поиска магазинов. Можно указать публичный ориентир или координаты, например 55.7517, 37.5989.</p>
+<div id="locationResult" aria-live="polite"></div><div id="mapPanel" hidden></div><div id="mapLinks" class="link-row"></div>
+</section></details>
+<details class="settings-fold"><summary>Вкусы и время</summary><section class="section"><div class="section-head"><div><h2>Вкусы и время</h2><p>Учитываем предпочтения и исключения</p></div></div>
+<p class="hint" id="approvedCount">Загружаю блюда…</p><p class="hint" id="communityHint">В режиме «Разнообразие» меню чаще берёт блюда со ссылкой и при повторной сборке старается меньше повторяться. Все блюда основной базы доступны для подбора. <a href="/recipes?collection=fresh">Посмотреть новые рецепты ↗</a></p>
+<label class="check"><input id="externalOnly" type="checkbox">Только рецепты со ссылкой на источник</label><p class="hint">Оставляет рецепты со ссылкой на источник.</p>
+<div class="fields two"><label class="field">Тип рациона<select id="diet"></select></label></div><fieldset class="manual-times"><legend>Максимальное время готовки</legend><div class="fields"><label class="field">Завтрак<select id="maxMinutesBreakfast"><option value="10">10 минут</option><option value="15">15 минут</option><option value="20">20 минут</option><option value="25">25 минут</option><option value="30">30 минут</option><option value="40">40 минут</option><option value="45" selected>45 минут</option><option value="50">50 минут</option><option value="60">1 час</option><option value="75">1 час 15 минут</option><option value="90">1 час 30 минут</option><option value="120">2 часа</option></select></label><label class="field">Обед<select id="maxMinutesLunch"><option value="10">10 минут</option><option value="15">15 минут</option><option value="20">20 минут</option><option value="25">25 минут</option><option value="30">30 минут</option><option value="40">40 минут</option><option value="45" selected>45 минут</option><option value="50">50 минут</option><option value="60">1 час</option><option value="75">1 час 15 минут</option><option value="90">1 час 30 минут</option><option value="120">2 часа</option></select></label><label class="field">Ужин<select id="maxMinutesDinner"><option value="10">10 минут</option><option value="15">15 минут</option><option value="20">20 минут</option><option value="25">25 минут</option><option value="30">30 минут</option><option value="40">40 минут</option><option value="45" selected>45 минут</option><option value="50">50 минут</option><option value="60">1 час</option><option value="75">1 час 15 минут</option><option value="90">1 час 30 минут</option><option value="120">2 часа</option></select></label></div></fieldset>
+<label class="field">Режим меню<select id="profile"></select></label><p class="hint" id="bulkHint" hidden>Более калорийные блюда и увеличенные порции. Бюджет и исключения по-прежнему учитываются.</p>
+<p class="hint">Режим меняет приоритет блюд, а не задаёт индивидуальную норму КБЖУ. В обычном рационе мясо в приоритете на обед и ужин; при жёстком бюджете или фильтрах возможна замена. Для растительных рационов остаются сытные отдельные блюда.</p>
+<div class="equipment"><h3>Что есть на кухне?</h3><p class="hint">Сними лишнее. Нож, миска и базовая посуда считаются доступными.</p><div class="pills" id="equipment"></div></div>
+<label class="field">Не добавлять<input id="exclude" maxlength="500" placeholder="Например: лук, молоко"></label>
+<details class="fold"><summary>Не люблю · категории продуктов</summary><p class="hint">Не добавлять блюда с продуктами выбранных категорий.</p><div class="pills" id="dislikes"></div></details><details class="fold"><summary>Что люблю</summary><div class="pills" id="preferences"></div></details>
+<details class="fold"><summary>Что уже есть дома</summary><p class="hint">Отмечай только продукты, которых хватит на весь план. Вода и соль считаются домашними.</p><div class="pills" id="pantry"></div></details>
+<p class="hint">Исключения сверяются с рецептом, не с этикеткой. При аллергии проверяй состав и следы аллергенов на упаковке.</p>
+</section></details>
+
+</form>
+</aside>
+<div class="maincol">
+<section id="results" class="results" aria-live="polite"><div class="sheet empty empty-pane"><div class="empty-copy"><h2>План и корзина</h2><p>Здесь появятся блюда на каждый день и список покупок. Для начала адрес не нужен.</p></div></div></section>
+<details class="sheet price-fold" id="sources"><summary>Цены и наличие</summary><section class="source"><div class="source-top"><div><h2>Что известно о корзине</h2></div><button id="refresh" class="button secondary" type="button">Обновить</button></div>
+<div id="sourceState" aria-live="polite"></div><div id="pyatPreview"></div><details class="fold" id="pyatInfo" hidden><summary>Как проверить цену «Пятёрочки»</summary><p class="hint">В официальном каталоге сначала задай адрес доставки, затем найди товар. В Купере тоже укажи адрес: он покажет доступные магазины и их онлайн-цены. В «Прошопере» есть поиск по московскому каталогу акций, но не полный ассортимент. Ни один источник не гарантирует цену на полке во всех точках.</p><div class="link-row"><a href="https://5ka.ru/catalog/" rel="noopener noreferrer" target="_blank">Каталог «Пятёрочки» онлайн</a><a href="https://www.instamart.ru/5ka" rel="noopener noreferrer" target="_blank">«Пятёрочка» в Купере</a><a href="https://mos.proshoper.ru/actions/pyaterochka/" rel="noopener noreferrer" target="_blank">Акции по Москве</a></div></details>
+<div class="line mode"><label for="stock">Данные для планирования</label><select id="stock"><option value="any">Можно с оценками</option><option value="priced">Только с известной ценой</option><option value="checked">Только отмеченное наличие</option></select></div>
+<label class="check"><input id="auto" type="checkbox" checked>Обновлять онлайн-цены ВкусВилла раз в 15 минут, пока открыта страница</label>
+<details class="fold" id="manual"><summary>Добавить цену или наличие из магазина</summary>
+<p class="hint">Укажи сеть и адрес точки, для которой проверил товар. Для остатков открой карточку на официальном сайте. Публичная цена не доказывает наличие в точке. Отметки хранятся в этом браузере 12 часов.</p>
+<div class="fields two"><label class="field">Сеть<select id="manualChain"></select></label><label class="field">Товар<select id="manualItem"></select></label></div>
+<p id="manualScope" class="hint"></p><a id="productLink" rel="noopener noreferrer" target="_blank">Карточка или каталог</a>
+<div class="fields two"><label class="field">Размер упаковки<input id="manualPack" type="number" min="1" step="1"></label><label class="field">Цена упаковки, ₽<input id="manualPrice" type="number" min=".01" step=".01"></label></div>
+<label class="field">Наличие<select id="manualAvailable"><option value="yes">Видел в наличии</option><option value="unknown">Вижу только цену</option><option value="no">Видел, что нет</option></select></label>
+<div class="link-row"><button type="button" class="button secondary" id="manualSave">Сохранить отметку</button><button type="button" class="button bare" id="manualClear">Очистить для точки</button></div>
+<details class="fold"><summary>Вставить CSV с несколькими товарами</summary><p class="hint">Строки: код;упаковка;цена;yes/no/unknown. Например: eggs;10;139,90;yes. Коды есть в «Скачать шаблон». Все строки относятся к выбранной сети и точке.</p>
+<button type="button" class="button bare" id="csvTemplate">Скачать шаблон</button>
+<textarea id="csv" rows="4" maxlength="18000" aria-label="CSV" placeholder="eggs;10;139,90;yes"></textarea>
+<button type="button" class="button secondary" id="csvImport">Внести из CSV</button></details>
+<p id="manualNote" role="status"></p></details>
+</section></details>
+</div>
+</div>
+<footer>Покупки и оплата не выполняются. Данные карты: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>. Цены доставки, скидки по карте и стоимость доставки могут отличаться.</footer>
+</main><dialog id="menu-picker" aria-labelledby="picker-title">
+<header class="picker-header"><h2 id="picker-title">Выбрать блюдо самому</h2><form method="dialog"><button class="button bare" aria-label="Закрыть окно">Закрыть</button></form></header>
+<p id="picker-guide" class="hint"></p>
+<div id="picker-slot" class="fields two"><label class="field">День<select id="picker-day"></select></label><label class="field">Приём пищи<select id="picker-meal"></select></label></div>
+<label class="field">Поиск по названию<input id="picker-search" type="search" autocomplete="off" placeholder="Например, сырники"></label>
+<p id="picker-status" role="status"></p><div id="picker-rows"></div>
+<button type="button" id="picker-save" class="button primary">Сохранить выбор</button>
+</dialog>
+</body></html>

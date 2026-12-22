@@ -1,0 +1,13 @@
+.manual-entry { display:block; margin-top:.5rem; }
+.manual-times { margin:.75rem 0; border:1px solid currentColor; padding:.75rem; min-width:0; }
+.manual-times .fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); gap:.5rem; }
+.manual-meal-button { border-style:dashed; }
+#menu-picker { width:min(38rem,calc(100% - 1.5rem)); max-height:calc(100dvh - 2rem); overflow:auto; overscroll-behavior:contain; padding:clamp(.85rem,3vw,1.65rem); box-sizing:border-box; background:#fff9ec; color:#1e271d; border:2px solid #253322; box-shadow:.35rem .35rem #263a26; }
+#menu-picker::backdrop { background:#151c185f; }
+.picker-header { display:flex; align-items:start; gap:.75rem; justify-content:space-between; }
+.picker-header h2 { font-size:clamp(1.2rem,4vw,1.8rem); margin:0; }
+#menu-picker label { display:grid; gap:.3rem; margin:.6rem 0; }
+#menu-picker select, #menu-picker input { width:100%; min-width:0; box-sizing:border-box; }
+#picker-save { margin-top:.65rem; }
+#picker-status { min-height:1.2em; }
+#manual-pins:empty { display:none; }

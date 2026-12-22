@@ -1,0 +1,44 @@
+@font-face{font-family:RubikIso;src:url('/fonts/samizdat-display/rubikiso/RubikIso-Regular.ttf') format('truetype');font-display:swap}
+@font-face{font-family:Shantell;src:url('/fonts/samizdat-display/shantellsans/hand.ttf') format('truetype');font-weight:300 800;font-display:swap}
+@font-face{font-family:Golos;src:url('/fonts/samizdat-specimens/golostext/text.ttf') format('truetype');font-weight:400 900;font-display:swap}
+body.surreal{background:#12192c;color:#fbedcb;--font-display:Shantell,'Segoe UI',sans-serif;--font-body:Golos,'Segoe UI',sans-serif;--color-paper:#f8eaca;--color-paper-2:#fff3dc;--color-print:#3c294c;--color-punch:#dcf36e;--color-hot:#f78c69}
+body.surreal > .top{display:none}
+body.surreal .wrap{width:min(100%,1700px);max-width:1700px;margin:0 auto;border:0;padding:0;background:transparent}
+body.surreal .wrap:before,body.surreal .wrap:after,.surreal .margin-rail{display:none}
+.surreal-scene{position:relative;container-type:inline-size;isolation:isolate;width:100%;aspect-ratio:3/2;background:#141d32;overflow:hidden}
+.surreal-scene h1{position:absolute;left:5.7%;top:6.4%;margin:0;color:#e8ff68;text-shadow:3px 4px #0f1728;font:400 8.7cqw/.8 RubikIso,sans-serif;letter-spacing:-.05em;transform:rotate(-8deg) skewY(2deg)}
+.surreal-scene h1 i{font-style:normal;display:inline-block;margin-left:12%;color:#ffe0b9;transform:rotate(12deg) translateY(.05em)}
+.dream-edition{font:500 1.03cqw/1.1 Shantell;color:#e1fb74;position:absolute;left:2.6%;top:3.3%;letter-spacing:.11em}
+.dream-piece{position:absolute;display:inline-block;text-decoration:none;background:transparent;border:0;color:#ffdfb4;font:650 2.45cqw/1 Shantell,sans-serif;padding:.2em .3em;cursor:pointer;text-shadow:1px 2px #14162d;white-space:nowrap;z-index:2}
+.dream-piece:is(:hover,:focus-visible){color:#fbff7f;filter:drop-shadow(0 0 7px #22190c);outline:1px dashed #e8ff68}
+.dream-piece:disabled{opacity:.55}
+.dream-path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dream-path path{fill:none;stroke:#e6ff80;stroke-width:2;stroke-dasharray:6 9;opacity:.72}
+.cucumber{left:44%;top:14.5%;color:#e8ff68;transform:rotate(-20deg);font-size:1.55cqw;border-bottom:1px dotted}
+.egg-door{left:60%;top:21%;transform:rotate(-19deg);color:#292035;background:#e8ff68;clip-path:polygon(5% 2%,98% 8%,91% 100%,0 87%);text-shadow:none;font-size:1.8cqw}.egg-door:is(:hover,:focus-visible){color:#682c23;background:#fff2ad}
+.bent-fork{left:82%;top:15%;transform:rotate(24deg);font-family:RubikIso;font-size:3.7cqw}
+.step-button{left:41%;top:44.2%;transform:rotate(-12deg);font-size:2.5cqw;color:#281a17;text-shadow:0 0 5px #f4d5a5}
+.floor-arrow{left:64%;top:57%;transform:rotate(24deg);color:#e8ff68;font-size:1.45cqw}
+.dream-spine{writing-mode:vertical-rl;font-size:2.05cqw;letter-spacing:.06em}
+.spine-breakfast{left:2%;top:28%;transform:rotate(7deg);font-family:RubikIso}
+.spine-lunch{left:7.3%;top:36%;transform:rotate(13deg)}
+.spine-dinner{left:13%;top:41%;transform:rotate(11deg);font-family:RubikIso}
+.dream-cart{left:77%;top:62%;font:400 4.4cqw/1 RubikIso;transform:rotate(155deg);color:#f4ff87}
+.dream-receipt{position:absolute;left:75%;top:79%;font:650 1.13cqw Shantell;transform:rotate(17deg);background:#fbe0b8;color:#2e1a20;padding:.65em 1.1em;box-shadow:4px 5px #20172b;border-bottom:4px dotted #612827}
+.butter-button{left:44.1%;top:76.7%;transform:rotate(6deg);font-size:2.1cqw;color:#281a17;text-shadow:0 0 6px #fff2aa}
+.dream-week{left:49%;bottom:7%;transform:rotate(-4deg);font-size:1.5cqw}
+.crumpled{left:90%;top:92%;font-size:1.2cqw;transform:rotate(-7deg);color:#29192a;text-shadow:none}
+.dream-gauge{position:absolute;width:25%;left:5%;top:69%;transform:rotate(-13deg);color:#e5ff78;filter:drop-shadow(0 2px #181527);z-index:2}
+.dream-gauge svg{width:100%;display:block}.dream-gauge text{font:650 20px Shantell;fill:currentColor}.dream-gauge .gauge-amt{font:400 41px RubikIso}
+.dream-gauge path{fill:none;stroke:currentColor}.gauge-ticks{stroke-width:2;stroke-dasharray:3 7}.gauge-arc{stroke-width:7;stroke-dasharray:78 100}#dream-needle{stroke:#ff865b;stroke-width:4;visibility:hidden}.surreal-scene.has-plan #dream-needle{visibility:visible}
+.dream-whisper{position:absolute;z-index:9;left:34%;top:61%;max-width:34%;font:650 2cqw/1.16 Shantell;background:#effd84;color:#251834;padding:.7em 1em;transform:rotate(-6deg);box-shadow:8px 8px #2c1728;border:2px solid #251834}
+.dream-mobile{display:none}
+.surreal #workspace{margin:clamp(12px,4vw,48px) auto;width:min(94%,1460px);background:#ebd9b6;border:1px solid #c0a989;color:#2a1e2d;box-shadow:8px 8px #080d1b}
+.surreal #startup:not([hidden]){margin:1rem auto;max-width:90%;color:#292035}
+.surreal #workspace h2,.surreal #workspace h3,.surreal #workspace summary,.surreal #workspace .button{font-family:Shantell,'Segoe UI',sans-serif}
+.surreal #workspace .day-title{border-bottom:1px dashed #6e526b}.surreal #workspace .day-index{color:#8e2a35}
+.surreal #workspace .day-star .star-ink{fill:#cbdf86}.surreal #workspace .day-star .star-wire{stroke:#513a5f}
+.surreal .plan-spread .cart-panel{background:#fff0cc;border:1px dashed #62475d;box-shadow:6px 6px #5b3e62}.surreal .cart-head{border-bottom:1px dashed #8b5274}
+.surreal .wrap>footer{color:#ffebc5}.surreal .wrap>footer a{color:#f1ffad}
+.book.surreal > .top{display:block;background:#141b31;color:#f3e7c7}.book.surreal .brand{font-family:RubikIso;color:#eaff7b}.book.surreal .site-nav a{color:#f3e7c7}.book.surreal .book-wrap{background:#fff0cc;color:#251a27;padding:clamp(15px,3vw,42px);width:min(96%,1440px)}.book.surreal .book-intro h1{font-family:RubikIso;color:#382542}.book.surreal .book-wrap>footer,.book.surreal .book-wrap>footer a{color:#382542}
+@media(max-width:680px){.surreal-scene{aspect-ratio:5/4;background-size:cover;background-position:center}.surreal-scene h1{font-size:11.2cqw;top:8%;left:6%}.dream-piece{font-size:max(13px,3cqw)}.spine-breakfast,.spine-lunch,.spine-dinner{display:none}.crumpled{left:82%;top:89%}.dream-cart{font-size:5.3cqw;left:71%}.butter-button{left:39%}.egg-door{left:59%}.step-button{left:30%;top:46%}.dream-edition{font-size:2.15cqw}.dream-gauge{width:35%;left:4%;top:66%}.dream-receipt{font-size:max(9px,1.8cqw);left:69%}.dream-whisper{left:24%;max-width:55%;font-size:max(14px,3.8cqw)}.dream-mobile{display:flex;justify-content:space-around;gap:6px;flex-wrap:wrap;padding:9px 5px;background:#28213c;transform:skewY(-.8deg)}.dream-mobile a{color:#e8ff91;font:650 14px Shantell}.surreal #workspace{margin-top:19px}}

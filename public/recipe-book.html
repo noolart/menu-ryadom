@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Одобренные блюда, рецепты планировщика и подборка из интернета.">
+<title>Все рецепты · Меню рядом</title><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="styles.css?v=19"><link rel="stylesheet" href="recipe-book.css?v=19"><script defer src="/recipe-book.js?v=12&design=19"></script>
+</head><body class="book samizdat">
+<header class="top"><div class="top-inner"><a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M4 13h16c-.8 4.1-3.5 6-8 6s-7.2-1.9-8-6ZM9 10c-1.3-1.7 1.8-2.7.5-4.5M14 10c-1.3-1.7 1.8-2.7.5-4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Меню рядом</span></a><nav class="site-nav" aria-label="Разделы"><a href="/">Планировщик</a><a href="/recipes" aria-current="page">Все рецепты</a><a href="/products">Продукты</a><a href="/#sources">Цены</a></nav></div></header>
+<main class="wrap book-wrap"><aside class="margin-rail margin-west" aria-hidden="true"><span class="rail-pattern"></span><span class="rail-word">Книга рецептов</span><span class="rail-rule"></span><span class="rail-pattern"></span></aside><aside class="margin-rail margin-east" aria-hidden="true"><span class="rail-pattern"></span><span class="rail-word">Блюда и источники</span><span class="rail-rule"></span><span class="rail-pattern"></span></aside>
+<header class="book-intro"><div><h1>Книга рецептов</h1><p>Сохранённые блюда и рецепты с источниками.</p></div><div class="book-count" aria-live="polite"><strong id="bookCount">…</strong><span>рецептов</span><small id="bookProtein"></small></div></header>
+<div class="book-tools">
+  <div class="book-modes" role="group" aria-label="Коллекция"><button type="button" class="button" id="bookApproved" aria-pressed="true">Одобренные</button><button hidden type="button" class="button" id="bookWeb" aria-pressed="false">С фото из интернета</button><button type="button" class="button" id="bookLocal" aria-pressed="false">Все блюда планировщика</button><button type="button" class="button" id="bookFresh" aria-pressed="false">Новые с фото</button></div>
+  <div class="book-filters">
+    <label class="field">Найти блюдо<input id="bookQuery" type="search" placeholder="Например, курица или лосось" maxlength="80"></label>
+    <label class="field">Категория<select id="bookKind"><option value="">Все категории</option><option value="meat">Мясо и птица</option><option value="fish">Рыба и морепродукты</option><option value="other">Другие блюда</option></select></label>
+    <label class="check"><input id="bookExternalOnly" type="checkbox">Только рецепты со ссылкой на источник</label>
+  </div>
+</div>
+<p class="book-status" role="status" id="bookStatus">Открываю книгу рецептов…</p>
+<section class="book-grid" id="bookGrid" aria-label="Карточки рецептов"></section>
+<div class="book-more"><button type="button" class="button secondary" id="bookMore" hidden>Показать ещё</button><button type="button" class="button bare" id="bookShowAll" hidden>Показать все сразу</button></div>
+<footer>Демонстрационная коллекция; иллюстрации локально генерируются, полные авторские инструкции открываются у источника.</footer>
+</main></body></html>
