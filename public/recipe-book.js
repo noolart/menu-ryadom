@@ -19,30 +19,42 @@ function displayOrder(rows){
 }
 const bookGrid=$('bookGrid'), data={approved:null,web:null,local:null,fresh:null};
 let mode='approved', limit=24, seq=0, matched=[];
+function favoriteKey(row){return String(row.id??row.source??row.name??row.title??'');}
+const favoriteStore='menu-ryadom.recipe-favorites.v1';
+let favorites=new Set();
+try{const saved=JSON.parse(localStorage.getItem(favoriteStore)??'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string'));}catch{}
+const tags=(row,web)=>'<div class="book-tags"><span class="recipe-chip category-chip">'+e(cap[kind(row.kind)])+'</span>'+
+ (!web&&Number.isFinite(Number(row.min))&&Number(row.min)>0?'<span class="recipe-chip">'+e(row.min)+' мин</span>':web&&row.area?'<span class="recipe-chip">'+e(row.area)+'</span>':'')+'</div>';
 function media(row,web){
  const src=safeImage(row.image);
  const credit=web?(row.provider??row.attribution??'Сайт-источник'):row.photo?.credit;
- return '<figure>'+(src?'<img src="'+e(src)+'" width="480" height="300" alt="'+e('Блюдо: '+(row.title??row.name))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
+ const id=favoriteKey(row), liked=favorites.has(id);
+ const title=row.title??row.name??'Рецепт';
+ return '<figure><div class="book-photo">'+(src?'<img src="'+e(src)+'" width="480" height="300" alt="'+e('Блюдо: '+title)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'')+
  '<div class="image-missing"'+(src?' hidden':'')+'>Фото сейчас недоступно. Его можно открыть в источнике.</div>'+
+ '<button type="button" class="book-favorite" aria-label="'+e((liked?'Убрать из избранного: ':'В избранное: ')+title)+'" aria-pressed="'+liked+'" data-favorite="'+e(id)+'" data-title="'+e(title)+'" title="Избранное"><span aria-hidden="true">'+(liked?'♥':'♡')+'</span></button></div>'+
  '<figcaption>'+(credit?'Фото: '+(link(row.photoSource??row.photo?.source??row.source,credit,'book-image-source')||e(credit))+(row.photo?.licenseName?' · '+(link(row.photo.license,row.photo.licenseName)||e(row.photo.licenseName)):''):(web?'Фото сайта-источника':'Иллюстрация к рецепту'))+'</figcaption></figure>';
 }
 function webCard(row){
- return '<article class="book-card">'+media(row,true)+'<div class="book-body"><p>'+e(cap[kind(row.kind)])+'</p><h2>'+e(row.title??row.originalTitle)+'</h2>'+
- (row.originalTitle&&row.originalTitle!==row.title?'<p lang="en">'+e(row.originalTitle)+'</p>':'')+
- link(row.source,'Открыть рецепт')+(row.originalSource&&row.originalSource!==row.source?'<p>'+link(row.originalSource,'Первоисточник')+'</p>':'')+'</div></article>';
+ return '<article class="book-card">'+media(row,true)+'<div class="book-body">'+tags(row,true)+'<h2>'+e(row.title??row.originalTitle)+'</h2>'+
+ (row.originalTitle&&row.originalTitle!==row.title?'<p class="book-description" lang="en">'+e(row.originalTitle)+'</p>':'')+
+ '<div class="book-actions">'+link(row.source,'Открыть рецепт','book-primary')+(row.originalSource&&row.originalSource!==row.source?link(row.originalSource,'Первоисточник','book-secondary'):'')+'</div></div></article>';
 }
 function localCard(row){
  const refs=x=>Object.entries(x.links??{}).map(([k,r])=>link(r.url,k==='pyat'?'Пятёрочка':'ВкусВилл')).filter(Boolean).join(' · ');
- return '<article class="book-card">'+media(row,false)+'<div class="book-body"><p>'+e(cap[kind(row.kind)])+' · '+e(row.min)+' мин</p><h2>'+e(row.name)+'</h2>'+(row.description?'<p>'+e(row.description)+'</p>':'')+(row.source?'<p>'+link(row.source,'Рецепт-источник')+'</p>':'')+
- '<details><summary>'+(row.sourceSummary?'Ингредиенты и подсказки':'Ингредиенты и шаги')+'</summary><ul>'+row.items.map(i=>'<li>'+e(i.name)+' · '+e(i.qty)+' '+e(i.unit)+'<br>'+refs(i)+'</li>').join('')+'</ul><ol>'+
- row.steps.map(step=>'<li>'+e(step)+'</li>').join('')+'</ol></details></div></article>';
+ return '<article class="book-card">'+media(row,false)+'<div class="book-body">'+tags(row,false)+'<h2>'+e(row.name)+'</h2>'+
+ (row.sourceSummary&&row.items?.length?'<p class="book-description">'+e(row.items.slice(0,3).map(i=>i.name).join(' · ')+(row.items.length>3?' · ещё '+(row.items.length-3):''))+'</p>':row.description?'<p class="book-description">'+e(row.description)+'</p>':'')+
+ '<div class="book-actions">'+(row.source?link(row.source,'Рецепт-источник','book-secondary'):'')+'</div>'+
+ '<details><summary class="book-primary">'+(row.sourceSummary?'Ингредиенты и подсказки':'Ингредиенты и шаги')+'</summary><div class="book-detail"><h3>Ингредиенты</h3><ul>'+row.items.map(i=>'<li>'+e(i.name)+' · '+e(i.qty)+' '+e(i.unit)+'<br>'+refs(i)+'</li>').join('')+'</ul><h3>Приготовление</h3><ol>'+
+ row.steps.map(step=>'<li>'+e(step)+'</li>').join('')+'</ol></div></details></div></article>';
 }
+
 function render(reset=true){
  if(!data[mode])return;
  const query=normalize($('bookQuery').value).split(' ').filter(Boolean);
  const group=$('bookKind').value;
  const prior=bookGrid.children.length;
- matched=data[mode].filter(r=>(!group||kind(r.kind)===group)&&(!$('bookExternalOnly').checked||!!r.source)&&query.every(w=>r.search.includes(w)||r.search.includes(root(w))));
+ matched=data[mode].filter(r=>(!$('bookFavorites').checked||favorites.has(favoriteKey(r)))&&(!group||kind(r.kind)===group)&&(!$('bookExternalOnly').checked||!!r.source)&&query.every(w=>r.search.includes(w)||r.search.includes(root(w))));
  const n=matched.length;
  $('bookStatus').textContent=n?'Найдено: '+n+(n>limit?' · показано '+limit:''):'Ничего не найдено. Попробуй другое название или категорию.';
  $('bookMore').hidden=n<=limit;$('bookShowAll').hidden=n<=limit;
@@ -74,6 +86,19 @@ bookGrid.addEventListener('error',({target})=>{
  if(target.tagName!=='IMG')return;
  target.hidden=true;target.nextElementSibling.hidden=false;
 },true);
+bookGrid.addEventListener('click',event=>{
+ const button=event.target.closest('button[data-favorite]');if(!button)return;
+ const id=button.dataset.favorite;
+ if(favorites.has(id))favorites.delete(id);else favorites.add(id);
+ try{localStorage.setItem(favoriteStore,JSON.stringify([...favorites]));}catch{}
+ if($('bookFavorites').checked){limit=24;render();$('bookFavorites').focus();return;}
+ const liked=favorites.has(id);
+ button.setAttribute('aria-pressed',String(liked));
+ button.setAttribute('aria-label',(liked?'Убрать из избранного: ':'В избранное: ')+button.dataset.title);
+ button.querySelector('span').textContent=liked?'♥':'♡';
+});
+$('bookFavorites').addEventListener('change',()=>{limit=24;render();});
+
 $('bookQuery').addEventListener('input',()=>{limit=24;render();});
 $('bookKind').addEventListener('change',()=>{limit=24;render();});
 $('bookExternalOnly').addEventListener('change',()=>{limit=24;render();});

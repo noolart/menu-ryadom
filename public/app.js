@@ -1,5 +1,5 @@
 'use strict';
-const uiVersion=13;
+const uiVersion=14;
 const $=id=>document.getElementById(id);
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=new Intl.NumberFormat('ru-RU',{style:'currency',currency:'RUB',maximumFractionDigits:2});
@@ -269,8 +269,8 @@ function renderPlan(chain,p){
         (r.reading?'<p class="hint recipe-source">По теме: '+link(r.reading[0],r.reading[1])+'</p>':'')+
         (r.photo?'<p class="hint photo-note">Фото для ориентира: '+link(r.photo.source,r.photo.credit)+(r.photo.license&&r.photo.licenseName?' · '+link(r.photo.license,r.photo.licenseName):'')+' · превью кадрировано.</p>':'');
       const recipeId=h(key+'-'+r.id);
-      const head='<div class="meal-head"><span class="plate-window"><img src="'+h(r.image)+'" width="124" height="78" loading="lazy" alt="'+h(r.photo?.alt??'')+'">'+(r.photo?'':'<small class="photo-kind">Иллюстрация</small>')+'</span><span class="recipe-title"><small>'+h(config.meals[r.meal])+'</small><strong>'+h(r.name)+'</strong><span class="recipe-meta">'+
-        h(r.min+' мин · ≈ '+fmt(r.perPerson)+' / порция'+(r.source?' · есть источник':''))+'</span></span></div>';
+      const head='<div class="meal-head"><span class="plate-window"><img src="'+h(r.image)+'" width="480" height="300" loading="lazy" decoding="async" alt="'+h(r.photo?.alt??r.name)+'">'+(r.photo?'':'<small class="photo-kind">Иллюстрация</small>')+'</span><span class="recipe-title"><span class="recipe-chip recipe-meal-tag">'+h(config.meals[r.meal])+'</span><strong>'+h(r.name)+'</strong><span class="recipe-meta"><span class="recipe-chip">'+h(r.min+' мин')+'</span><span class="recipe-chip recipe-price">'+h('≈ '+fmt(r.perPerson)+' / порция')+'</span>'+(r.source?'<span class="recipe-chip">Есть источник</span>':'')+'</span></span></div>';
+
       const recipe='<div class="recipe-body" id="recipe-'+recipeId+'" hidden><h4>Рецепт</h4>'+(r.sourceSummary&&r.source?'<p class="hint recipe-source">'+link(r.source,'Полная пошаговая инструкция с фото')+'</p>':'')+'<p>'+r.portions+' порц. · ≈ '+r.kcal+' ккал, '+r.protein+' г белка на порцию</p>'+(r.description?'<p>'+h(r.description)+'</p>':'')+'<p class="hint">'+h(r.equipment.length?r.equipment.map(k=>config.equipment[k]).join(', '):'Без нагрева')+'</p>'+
         '<table class="cost-table"><caption>Ингредиенты · стоимость использованного количества</caption><thead><tr><th scope="col">Продукт</th><th scope="col" class="qty">Нужно</th><th scope="col">Стоимость</th></tr></thead><tbody>'+priceRows+'</tbody><tfoot><tr><th scope="row" colspan="2">Итого за '+r.portions+' порц.</th><td>'+fmt(r.mealCost)+'</td></tr></tfoot></table><p class="hint">Это доля упаковки, а не цена покупки; целые упаковки показаны в корзине.</p><ol>'+
         r.steps.map(step=>'<li>'+h(step)+'</li>').join('')+'</ol>'+credits+'</div>';

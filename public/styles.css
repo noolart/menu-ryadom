@@ -169,3 +169,27 @@ footer { color: var(--color-ink-2); font-size: var(--text-xs); line-height: 1.5;
 .cart-pantry ul { list-style: none; padding: 0; margin: .25rem 0 0; }
 .cart-panel .cart-pantry-note { margin: .4rem 0 0; font-size: var(--text-xs); }
 .cart-panel .cart-rebuild:disabled { display: none; }
+
+
+/* Recipe cards: consistent photo, small metadata tags and dedicated action row. */
+.recipe-chip { display:inline-flex; align-items:center; min-height:24px; padding:3px 8px; font-size:.72rem; font-weight:650; line-height:1.25; border-radius:999px; background:var(--color-paper-3); color:var(--color-ink-2); white-space:normal; }
+.recipe-chip.category-chip { background:var(--color-green-light); color:var(--color-green); }
+.day-spread { gap:14px; align-items:start; }
+.day-spread .meal-card { border:1px solid var(--color-rule); border-radius:13px; overflow:hidden; padding:0; background:var(--color-paper-2); box-shadow:0 2px 6px #2929210c; }
+.day-spread .meal-card .plate-window { aspect-ratio:16/10; border-radius:0; clip-path:none; overflow:hidden; }
+.day-spread .meal-card .plate-window img { object-fit:cover; }
+.day-spread .meal-card .photo-kind { bottom:7px; left:8px; transform:none; border-radius:5px; }
+.day-spread .meal-card .recipe-title { padding:2px 12px 0; gap:8px; }
+.day-spread .meal-card .recipe-title strong { font-size:clamp(1.12rem,1.6vw,1.4rem); line-height:1.13; }
+.day-spread .meal-card .recipe-meta { display:flex; flex-wrap:wrap; gap:5px; }
+.day-spread .meal-card .recipe-price { font-weight:800; color:var(--color-green); background:var(--color-green-light); }
+.day-spread .meal-card .recipe-meal-tag { width:fit-content; color:var(--color-accent); background:#f4dfd4; }
+.day-spread .meal-card .meal-actions { padding:10px 12px 12px; margin-top:0; display:grid; grid-template-columns: minmax(0,1fr); gap:6px; }
+.day-spread .meal-card .meal-action { border-radius:7px; min-height:40px; padding:7px 8px; font-size:.8rem; }
+.day-spread .meal-card .recipe-body,.day-spread .meal-card .meal-editor { margin:0 10px 12px; max-width:100%; overflow-wrap:anywhere; }
+@media (max-width:600px) { .day-spread .meal-card .meal-head { display:grid; grid-template-columns:minmax(100px,.8fr) minmax(0,1.2fr); align-items:center; gap:5px; }
+ .day-spread .meal-card .plate-window { height:100%; min-height:114px; aspect-ratio:1.1; }
+ .day-spread .meal-card .recipe-title { padding:10px 10px 10px 4px; }
+ .day-spread .meal-card .meal-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .day-spread .meal-card .manual-meal-button { grid-column:1/-1; }
+}

@@ -57,7 +57,7 @@ function decorateCart(result,chain){
   }
   return result;
 }
-export const uiVersion=13;
+export const uiVersion=14;
 const appId=createHash('sha256').update(fileURLToPath(new URL('.',import.meta.url)).toLowerCase()).update(readFileSync(new URL('./public/styles.css',import.meta.url))).update(JSON.stringify(bulkRecipes)).digest('hex').slice(0,20);
 const health={app:'menu-ryadom',appId,uiVersion};
 const web=Object.fromEntries(Object.entries({'/':'index.html','/recipes':'recipe-book.html','/products':'products.html','/products.js':'products.js','/products.css':'products.css','/recipe-book.js':'recipe-book.js','/recipe-book.css':'recipe-book.css','/app.js':'app.js','/manual-menu.js':'manual-menu.js','/manual-menu.css':'manual-menu.css','/styles.css':'styles.css','/tokens.css':'tokens.css','/base.css':'base.css','/fonts/Unbounded-VF.ttf':'fonts/Unbounded-VF.ttf','/surreal.css':'surreal.css','/surreal.js':'surreal.js','/fonts/samizdat-display/rubikiso/RubikIso-Regular.ttf':'fonts/samizdat-display/rubikiso/RubikIso-Regular.ttf','/fonts/samizdat-display/shantellsans/hand.ttf':'fonts/samizdat-display/shantellsans/hand.ttf','/fonts/samizdat-specimens/golostext/text.ttf':'fonts/samizdat-specimens/golostext/text.ttf','/motion.js':'motion.js','/icon.svg':'icon.svg','/pantry.svg':'pantry.svg','/kitchen-orbit.svg':'kitchen-orbit.svg'}).map(([k,v])=>[k,{type:v.split('.').at(-1),bytes:readFileSync(new URL('./public/'+v,import.meta.url))}]));
